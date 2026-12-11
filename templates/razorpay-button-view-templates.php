@@ -18,7 +18,7 @@ class RZP_View_Button_SiteOrigin_Templates
         {
             wp_die("This page consist some request parameters to view response");
         }
-        $pagenum = sanitize_text_field($_REQUEST['paged']);
+        $pagenum = isset($_REQUEST['paged']) ? absint($_REQUEST['paged']) : 1;
         $type = sanitize_text_field($_REQUEST['type']);
         if($type === 'payment')
         {
@@ -34,7 +34,7 @@ class RZP_View_Button_SiteOrigin_Templates
         $hide = "jQuery('.overlay').hide()";
         echo '<div class="wrap">
             <div class="content-header">
-                <a href="'.$previous_page_url.'">
+                <a href="'.esc_url($previous_page_url).'">
                     <span class="dashicons rzp-dashicons dashicons-arrow-left-alt"></span> Button List
                 </a>
                 <span class="dashicons rzp-dashicons dashicons-arrow-right-alt2"></span>'.$button_detail['title'].'
@@ -100,7 +100,7 @@ class RZP_View_Button_SiteOrigin_Templates
                 <button type="submit" onclick="'.$hide.'" name="btn_action" value="'.$button_detail['btn_pointer_status'].'" class="btn btn-primary">Yes, '.$button_detail['btn_pointer_status'].'</button>
                 <input type="hidden" name="btn_id" value="'.$button_detail['id'].'">
                 <input type="hidden" name="type" value="'.$type.'">
-                <input type="hidden" name="paged" value="'.$pagenum.'">
+                <input type="hidden" name="paged" value="'.esc_attr($pagenum).'">
                 <input type="hidden" name="action" value="rzp_btn_siteorigin_action">
             </div>
         </div>
