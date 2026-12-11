@@ -2,7 +2,7 @@
 Contributors: Razorpay
 Tags: Payment gateway, Donate button, UPI/credit/debit card, Payment plugin, India
 Tested up to: 6.7
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ Connect your WordPress website with your Razorpay account and you're all ready t
 
 
 == Changelog ==
+
+= 1.0.5 =
+* Security: escaped the paged parameter on the admin button screens to prevent reflected XSS
 
 = 1.0.4 =
 * Updated SDK to 2.9.0
