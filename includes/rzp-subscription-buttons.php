@@ -70,7 +70,7 @@ class RZP_Subscription_Buttons_SiteOrigin extends WP_List_Table
             case 'total_sales':
             case 'created_at':
             case 'status':
-                return $item[ $column_name ];
+                return esc_html($item[ $column_name ]);
             default:
                 return print_r($item, true) ; //Show the whole array for troubleshooting purposes
         }
@@ -146,10 +146,10 @@ class RZP_Subscription_Buttons_SiteOrigin extends WP_List_Table
     {
         $paged = isset($_REQUEST['paged']) ? absint($_REQUEST['paged']) : 1;
         $actions = array(
-            'view'      => sprintf('<a href="?page=%s&btn=%s&type=%s&paged=%s">View</a>','rzp_button_view_siteorigin', $item['id'],'subscription',$paged),
+            'view'      => sprintf('<a href="?page=%s&btn=%s&type=%s&paged=%s">View</a>', 'rzp_button_view_siteorigin', esc_attr($item['id']), 'subscription', $paged),
         );
 
-        return sprintf('%1$s %2$s', $item['title'], $this->row_actions($actions, $always_visible = true));
+        return sprintf('%1$s %2$s', esc_html($item['title']), $this->row_actions($actions, $always_visible = true));
     }
 
     /**

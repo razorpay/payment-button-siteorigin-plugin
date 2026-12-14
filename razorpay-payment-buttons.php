@@ -10,6 +10,7 @@
  */
 
 require_once __DIR__.'/razorpay-sdk/Razorpay.php';
+require_once __DIR__.'/includes/rzp-validators.php';
 require_once __DIR__.'/includes/rzp-btn-view.php';
 require_once __DIR__.'/includes/rzp-btn-action.php';
 require_once __DIR__.'/includes/rzp-btn-settings.php';
