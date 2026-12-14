@@ -184,8 +184,8 @@ echo $modal;
                             <div class="row">
                                 <div class="col-sm-3"></div>
                                 <div class="col-sm-3"><span class="rzp-currency">₹ </span>'.(int) round($payment_item['item']['amount'] / 100).'</div>
-                                <div class="col-sm-3">Every '.$interval.' '.$period.'</div>
-                                <div class="col-sm-3">'.$payment_item['product_config']['subscription_details']['total_count'].'</div>                            </div>
+                                <div class="col-sm-3">Every '.esc_html($interval).' '.esc_html($period).'</div>
+                                <div class="col-sm-3">'.esc_html($payment_item['product_config']['subscription_details']['total_count']).'</div>                            </div>
                         </div>';
             }
             else
