@@ -21,11 +21,38 @@ class RZP_Button_Action_SiteOrigin
     **/
     function process()
     {
-        $btn_id = sanitize_text_field($_POST['btn_id']);
-        $action = sanitize_text_field($_POST['btn_action']);
-        $paged = sanitize_text_field($_POST['paged']);
-        $type = sanitize_text_field($_POST['type']);
-        $page_url = admin_url('admin.php?page=rzp_button_view_siteorigin&btn=' . $btn_id . '&type=' . $type . '&paged=' . $paged);
+        // State-changing endpoint: require both a valid nonce and the
+        // capability the plugin's own admin pages require.
+        check_admin_referer('rzp_btn_siteorigin_action');
+
+        if (!current_user_can('manage_options'))
+        {
+            wp_die('You do not have permission to perform this action.', 403);
+        }
+
+        $btn_id = isset($_POST['btn_id']) ? sanitize_text_field($_POST['btn_id']) : '';
+        $action = isset($_POST['btn_action']) ? sanitize_text_field($_POST['btn_action']) : '';
+        $paged = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
+        $type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
+
+        // The action selects an SDK method by name, so it must be an explicit
+        // allowlist rather than any public method on PaymentPage.
+        if (!in_array($action, array('activate', 'deactivate'), true))
+        {
+            wp_die('Invalid button action.', 400);
+        }
+
+        if (!rzp_is_valid_button_id($btn_id))
+        {
+            wp_die('Invalid payment button identifier.', 400);
+        }
+
+        if (!in_array($type, array('payment', 'subscription'), true))
+        {
+            $type = 'payment';
+        }
+
+        $page_url = admin_url('admin.php?page=rzp_button_view_siteorigin&btn=' . rawurlencode($btn_id) . '&type=' . $type . '&paged=' . $paged);
 
         try
         {

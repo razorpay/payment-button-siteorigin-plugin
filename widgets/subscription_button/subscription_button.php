@@ -46,7 +46,7 @@ class rzp_subscription_button_widget extends WP_Widget
                     foreach ($buttons['items'] as $item)
                     {
                         ?>
-                        <option value="<?php echo $item['id']; ?>" <?php if($subscription_button==$item['title']){echo 'selected';}?>><?php echo $item['title']; ?></option>
+                        <option value="<?php echo esc_attr($item['id']); ?>" <?php if($subscription_button==$item['title']){echo 'selected';}?>><?php echo esc_html($item['title']); ?></option>
                         <?php
                     }
                 }
@@ -74,7 +74,7 @@ class rzp_subscription_button_widget extends WP_Widget
             $message = $e->getMessage();
 
             wp_die('<div class="error notice">
-                <p>RAZORPAY ERROR: Subscription button fetch failed with the following message: '.$message.'</p>
+                <p>RAZORPAY ERROR: Subscription button fetch failed with the following message: '.esc_html($message).'</p>
              </div>');
         }
     }

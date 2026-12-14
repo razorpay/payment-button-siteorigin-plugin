@@ -64,14 +64,28 @@ class RZP_Payment_Button_SiteOrigin_Templates
     **/
     function displayEnabled()
     {
-        $default = get_option('enabled_field');
+        $default = esc_attr(get_option('enabled_field'));
 
         $enable = <<<EOT
 <input type="checkbox" name="enabled_field" id="enable" value="{$default}" checked/>
 <label for ="enable">Enable Razorpay Payment Button Module.</label>
 EOT;
 
-        echo $enable;
+        $allowed_tags = array(
+            'br' => array(),
+            'input' => array(
+                'type' => array(),
+                'name' => array(),
+                'id' => array(),
+                'size' => array(),
+                'value' => array(),
+                'checked' => array(),
+            ),
+            'label' => array(
+                'for' => array()
+            ),
+        );
+        echo wp_kses($enable, $allowed_tags);
     }
 
     /**
